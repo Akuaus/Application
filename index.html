@@ -210,19 +210,31 @@ h1 span { color: var(--sun); }
     t = 0; ang = -Math.PI / 2; orbit = 1; p = 1; omega = 1.7;
     score = 0; combo = 0; maxCombo = 0; shards = 0; level = 0; shake = 0; flash = 0;
     obs = []; stars = []; parts = []; pops = []; trail = [];
-    lastEnd = ang + 1.8; startT = 0;
+    lastEnd = ang + 1.8; startT = 0; pending = null;
   }
 
+  // Les obstacles vivent sur un angle qui ne revient jamais à zéro. Un obstacle placé
+  // plus d'un tour devant s'afficherait au même endroit qu'un obstacle proche sans en
+  // être un : on ne crée donc un obstacle que s'il tient entièrement dans le tour à venir.
+  const AHEAD = Math.PI * 2 - 1.0;
+  let pending = null;
+  function nextObstacle() {
+    const o = Math.random() < 0.5 ? 0 : 1;
+    const long = score >= 12 && Math.random() < 0.22;
+    const len = long ? 0.26 : 0.12;
+    const wob = score >= 30 && !long && Math.random() < 0.3 ? 0.14 + Math.random() * 0.1 : 0;
+    return { o, len, wob };
+  }
   function spawn() {
-    while (lastEnd < ang + Math.PI * 1.55) {
+    for (;;) {
+      if (!pending) pending = nextObstacle();
+      const { o, len, wob } = pending;
       const gapT = Math.max(0.42, 0.85 - score * 0.006);
       const clearance = omega * gapT + (2 * PR) / RR[0];
-      const o = Math.random() < 0.5 ? 0 : 1;
-      const long = score >= 12 && Math.random() < 0.22;
-      const len = long ? 0.26 : 0.12;
-      const wob = score >= 30 && !long && Math.random() < 0.3 ? 0.14 + Math.random() * 0.1 : 0;
       const ext = reach(o, len, wob);
       const a = lastEnd + clearance + ext;
+      if (a + ext > ang + AHEAD) return;
+      pending = null;
       obs.push({ a0: a, a, o, len, wob, ph: Math.random() * 6, passed: false, born: t });
       if (Math.random() < 0.6) stars.push({ a, o: 1 - o, born: t, taken: false });
       if (Math.random() < 0.3) stars.push({ a: lastEnd + clearance / 2, o: Math.random() < 0.5 ? 0 : 1, born: t, taken: false });
