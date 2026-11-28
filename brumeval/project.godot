@@ -1,0 +1,25 @@
+; Le Sceau de Brumeval — projet Godot 4
+
+config_version=5
+
+[application]
+
+config/name="Le Sceau de Brumeval"
+config/description="Aventure narrative fantasy en 2D : exploration et dialogues à choix."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
