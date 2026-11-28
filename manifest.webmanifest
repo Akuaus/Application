@@ -1,0 +1,15 @@
+{
+  "name": "Orbite",
+  "short_name": "Orbite",
+  "description": "Un jeu d'arcade à une touche : changez d'orbite, évitez les arcs rouges, enchaînez les combos.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0e0b22",
+  "theme_color": "#0e0b22",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
